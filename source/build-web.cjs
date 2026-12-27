@@ -58,7 +58,14 @@ async function build(){
   }
   const meadow=publish('meadow','svg',fs.readFileSync('assets/meadow.svg'))
   const backdrop=await webp('backdrop',sharp('assets/meadow.svg'),1100,80)
-  replace('@meadow@',backdrop)
+  // Keep the connection focused on the playable HTML until the parser reaches the game.
+  replace('url(@meadow@)', 'linear-gradient(#0b3051,#428298)')
+  replace('class="gameBrand"><img src=', 'class="gameBrand"><img fetchpriority="low" data-logo=')
+  replace('bootPlayer()\nhome()', `bootPlayer()
+home()
+const brandImage=document.querySelector('.gameBrand img')
+brandImage.src=brandImage.dataset.logo
+document.body.style.setProperty('--scene','url(${backdrop})')`)
   // The CSS background is usable even if the optional motion layer fails.
   const from=html.indexOf(' const uri=getComputedStyle(document.body)')
   const to=html.indexOf(" if(art.localName",from)
@@ -74,7 +81,6 @@ async function build(){
   const js=parts[1].split('</script>')[0]
   const {html:shell,core}=await require('./web-split.cjs')(parts[0],js,publish)
   html=shell+'<script>'+core+'</script></html>'
-  replace('class="gameBrand"><img ', 'class="gameBrand"><img fetchpriority="low" ')
   replace('</title>','</title><link rel="icon" href="data:,">')
   replace('</style>',`
   #boot{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;background:radial-gradient(ellipse at 50% 38%,#195d78,#061a32 76%);color:#fff2c7;font:700 18px system-ui}
