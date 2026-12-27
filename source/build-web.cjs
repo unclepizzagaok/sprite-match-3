@@ -57,7 +57,8 @@ async function build(){
     replace('@sound-'+key+'@',publish(key,'mp3',fs.readFileSync('assets/lessons/'+file)))
   }
   const meadow=publish('meadow','svg',fs.readFileSync('assets/meadow.svg'))
-  replace('@meadow@',meadow)
+  const backdrop=await webp('backdrop',sharp('assets/meadow.svg'),1100,80)
+  replace('@meadow@',backdrop)
   // The CSS background is usable even if the optional motion layer fails.
   const from=html.indexOf(' const uri=getComputedStyle(document.body)')
   const to=html.indexOf(" if(art.localName",from)
@@ -71,22 +72,22 @@ async function build(){
   const parts=html.split('<script>')
   assert.equal(parts.length,2)
   const js=parts[1].split('</script>')[0]
-  const script=publish('game','js',js)
-  html=parts[0]+`<script src="${script}" onerror="document.getElementById('boot').classList.add('bootError')"></script></html>`
-  replace('</title>',`</title><link rel="preload" as="script" href="${script}" fetchpriority="high"><link rel="icon" href="data:,">`)
+  const {html:shell,core}=await require('./web-split.cjs')(parts[0],js,publish)
+  html=shell+'<script>'+core+'</script></html>'
+  replace('class="gameBrand"><img ', 'class="gameBrand"><img fetchpriority="low" ')
+  replace('</title>','</title><link rel="icon" href="data:,">')
   replace('</style>',`
   #boot{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;background:radial-gradient(ellipse at 50% 38%,#195d78,#061a32 76%);color:#fff2c7;font:700 18px system-ui}
   #boot span{font-size:42px;color:#ffda7b;animation:bootFloat 1.5s ease-in-out infinite}
   #boot progress{accent-color:#73eddf;width:178px;height:8px}
-  #boot.bootError progress,#boot.bootError .loadingText,#boot:not(.bootError) .errorText{display:none}
   #boot a{font-size:14px;color:#c8f8f3}
   @keyframes bootFloat{50%{transform:translateY(-8px) rotate(15deg)}}
   body:after{background-color:#103451}
   .lobby .hero img.pet{aspect-ratio:1;object-fit:contain}
   .lobby .hero img.pet.windMouse{aspect-ratio:1.5}
   </style>`)
-  replace('<div id="stage"></div>',`<div id="stage"><div id="boot" role="status"><span aria-hidden="true">✦</span><b class="loadingText">正在前往精灵岛…</b><b class="errorText">加载中断，请重试</b><progress aria-label="正在加载游戏"></progress><a href="./">加载太久？点击重试</a><noscript>请开启 JavaScript</noscript></div></div>`)
+  replace('<div id="stage"></div>',`<div id="stage"><div id="boot" role="status"><span aria-hidden="true">✦</span><b class="loadingText">正在前往精灵岛…</b><progress aria-label="正在加载游戏"></progress><a href="./">加载太久？点击重试</a><noscript>请开启 JavaScript</noscript></div></div>`)
   fs.writeFileSync('public/index.html',html)
-  console.log('Web entry:',Buffer.byteLength(html),'bytes. Game script:',Buffer.byteLength(js),'bytes.')
+  console.log('Web entry:',Buffer.byteLength(html),'bytes including the game core.')
 }
 build().catch(err=>{console.error(err.message.slice(0,300));process.exitCode=1})

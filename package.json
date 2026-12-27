@@ -6,6 +6,8 @@
     "offline": "python3 source/build.py"
   },
   "dependencies": {
-    "sharp": "0.34.5"
+    "acorn": "8.19.2",
+    "sharp": "0.34.5",
+    "terser": "5.44.1"
   }
 }
