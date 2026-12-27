@@ -1,0 +1,33 @@
+.stageMap .zoneAir,.voyage .zoneAir{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict;mix-blend-mode:screen;mask-image:linear-gradient(#000 66%,transparent 98%)}
+.zoneAir svg{position:absolute;display:block;width:100%;height:auto;left:0;top:0;overflow:hidden}
+.voyage .zoneAir svg{top:50%;transform:translateY(-50%)}
+.zoneAir svg [class]{animation:var(--key) var(--speed) ease-in-out var(--phase) infinite both;transform-box:fill-box;transform-origin:center;animation-play-state:var(--land-play,running)}
+.zoneAir .zaPulse{--key:zaPulse}
+.zoneAir .zaSpark{--key:zaSpark}
+.zoneAir .zaBug{--key:zaBug}
+.zoneAir .zaMist{--key:zaMist}
+.zoneAir .zaLeaf{--key:zaLeaf}
+.zoneAir .zaSpray{--key:zaSpray}
+.zoneAir .zaStream{--key:zaStream;fill:none;stroke:#ccfaff;stroke-width:1.3;stroke-dasharray:32 68;stroke-linecap:round;animation-timing-function:linear}
+.zoneAir .zaWave{--key:zaWave;fill:none;stroke-linecap:round}
+.zoneAir .zaRing{--key:zaRing;fill:none;stroke:#b6fbff;stroke-width:.9}
+.zoneAir .zaBeam{--key:zaBeam;transform-origin:100% 50%}
+.zoneAir .zaComet{--key:zaComet;animation-timing-function:linear}
+body:has(dialog[open],#moreMenu:not([hidden])) .stageMap .zoneAir,body.landHidden .zoneAir{--land-play:paused}
+@keyframes zaPulse{0%,100%{opacity:.12;transform:scale(.8)}50%{opacity:.82;transform:scale(1.15)}}
+@keyframes zaSpark{0%,100%{opacity:.12;transform:scale(.4)}43%{opacity:1;transform:scale(1.22)}72%{opacity:.32;transform:scale(.6)}}
+@keyframes zaBug{0%,100%{transform:translate(-6px,5px);opacity:.12}27%{transform:translate(4px,-9px);opacity:1}55%{transform:translate(12px,-19px);opacity:.16}78%{transform:translate(17px,-1px);opacity:.84}}
+@keyframes zaMist{0%,100%{transform:translateX(-26px);opacity:.28}50%{transform:translateX(29px);opacity:.98}}
+@keyframes zaLeaf{0%{opacity:0;transform:translate(0,0) rotate(10deg)}15%{opacity:.86}37%{transform:translate(-21px,57px) rotate(157deg)}66%{transform:translate(22px,116px) rotate(262deg);opacity:.65}100%{transform:translate(-10px,185px) rotate(437deg);opacity:0}}
+@keyframes zaStream{0%{stroke-dashoffset:32;opacity:0}20%,77%{opacity:.63}100%{stroke-dashoffset:-68;opacity:0}}
+@keyframes zaSpray{0%,100%{transform:scale(.7);opacity:.24}55%{transform:scale(1.3);opacity:.8}}
+@keyframes zaWave{0%,100%{transform:translate(-7px,-1px) scaleX(.24);opacity:0}50%{transform:translate(6px,2px) scaleX(1.2);opacity:.82}}
+@keyframes zaRing{0%,100%{opacity:0;transform:scale(.2)}18%{opacity:.64}75%{transform:scale(1.4);opacity:0}}
+@keyframes zaBeam{0%,100%{opacity:.12;transform:rotate(6deg) scaleY(.4)}45%{opacity:.78;transform:rotate(-12deg)}68%{opacity:.34;transform:rotate(-18deg) scaleY(.6)}}
+@keyframes zaComet{0%,6%{opacity:0;transform:translate(0,0)}8%,13%{opacity:1}17%,100%{opacity:0;transform:translate(-185px,79px)}}
+@media(max-width:1000px){.launchPanel .stageMap{background-position:center top}.stageMap .zoneAir{opacity:.83}}
+@media(prefers-reduced-motion:reduce){.zoneAir{display:none!important}}
+.mouseActor{position:absolute;z-index:4;pointer-events:none;user-select:none}
+.tip.hasRunner,.tip.hasRunner .skillBurst{padding-left:min(25vw,96px);font-size:13px}
+.tip.hasRunner .skillBurst i{display:none}
+@media(prefers-reduced-motion:reduce){.mouseActor{display:none}}

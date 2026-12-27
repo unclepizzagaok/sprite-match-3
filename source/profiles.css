@@ -1,0 +1,45 @@
+.hero .level .pickParty{flex:none;background:#a2f4db;color:#10304a;font:bold 14px "PingFang SC",sans-serif;border-radius:18px;padding:8px 12px}
+.hero .level:has(.pickParty){padding:6px 7px 6px 15px;gap:9px;max-width:100%}
+.rosterNote{margin:5px auto;padding:5px 9px;text-align:center;font-size:14px;color:#fff0b9;background:#0b2943;border-radius:12px}
+@media(max-width:420px){.hero .level:has(.pickParty){gap:5px;padding-left:8px}.hero .level .pickParty{padding:8px;font-size:13px}.hero .level:has(.pickParty) small{font-size:12px;padding-left:5px}}
+#playerBar{display:flex;align-items:center;gap:7px;margin-left:auto}
+#playerBar button{font:600 15px "PingFang SC",sans-serif;display:flex;align-items:center;gap:6px;background:#0c273fe8;color:#fff0c7;border:1px solid #dfbf84a6;min-height:41px;padding:6px 13px;border-radius:24px}
+#playerButton svg,#rankButton svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#playerName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:9em}
+#playerBar #rankButton{color:#ffdb87}
+#saveAlert{background:#fff2c6;color:#7e3919;padding:10px 16px;border-radius:13px;font-size:14px}
+.accounts{display:block;font-size:16px}
+.accounts .sub{margin:12px 0}
+.accounts label{margin:12px 0 7px}
+.loginLine{display:flex;gap:8px}
+.loginLine input{flex:1;min-width:0;font:inherit;border-radius:12px;border:1px solid #85b6ce;background:#071e33;color:#fff;padding:12px}
+.loginLine input::placeholder{color:#acc2ce}
+.loginLine button{background:linear-gradient(#ffe5a0,#ffc66b);color:#54310c;font-weight:bold;border-radius:12px;padding:0 20px}
+#loginError{color:#ffbb94;line-height:1.5;font-size:14px}
+#playerList button,#rankRows li{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:8px 0;background:#1c3a54;padding:12px 14px;border-radius:13px;border:1px solid #46708b}
+#playerList button:disabled,#rankRows .me{background:#174749;border-color:#74dfbf;color:#adffe7}
+#playerList span,#rankRows strong{margin-left:auto;white-space:nowrap;color:#ffe19e;font-size:14px}
+#rankRows{padding:0;list-style:none}
+#rankRows span,#playerList strong{overflow-wrap:anywhere}
+#rankRows b{display:grid;place-items:center;min-width:30px;height:30px;background:#12293f;border-radius:50%;color:#bce6fc}
+#rankRows li:nth-child(-n+3) b{background:#ffda89;color:#56331b}
+#trial,.toRank{display:block;width:100%;text-align:center;padding:12px 0;color:#aceedc}
+#trial:disabled{color:#aec4d1}
+.toRank{border-top:1px solid #52728a}
+.weekDates{color:#8ae5d7;font:600 16px Georgia;margin-top:14px}
+@media(max-width:1030px){header{flex-wrap:wrap;gap:8px}#playerBar{order:3;flex:0 0 100%;justify-content:space-between;margin:0}#playerBar button{min-height:35px;font-size:14px;padding:5px 11px}#playerName{max-width:12em}#playerBar svg{width:18px;height:18px}}
+@media(max-width:380px){#playerName{max-width:9em}.accounts{font-size:15px}#playerList button,#rankRows li{gap:6px;padding:10px 8px}}
+
+
+.credentials input{width:100%;font-size:20px;letter-spacing:3px;padding:11px;border-radius:12px;background:#091d32;border:1px solid #6c98ac;color:#fff}
+.credentials .identity{text-align:center;color:#9df6da;font-size:21px;font-weight:bold;margin-bottom:6px}
+.credentials .go{font-size:19px;margin:10px 0 14px}
+.credentials .go:disabled{opacity:.65}
+#roleBox{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:14px;background:#0a2439;border:1px solid #67978f;padding:12px;margin:12px 0}
+#roleBox strong{overflow-wrap:anywhere;color:#fff0c4}
+#roleBox small,.roleHint{display:block;font-size:13px;color:#b5d5e6;line-height:1.4;margin:5px 0 0}
+#changeRole{background:#9cf2d9;color:#0c3445;padding:8px 11px;min-height:42px;border-radius:12px;flex:none;font-size:14px;font-weight:bold}
+#playerList .parentBadge,#playerButton.parentActive:before{display:inline-block;font-size:12px;border-radius:7px;color:#ffe9a6;background:#604321;padding:3px 5px;flex:none;white-space:nowrap}
+#playerButton.parentActive:before{content:'家长'}
+#familyDialog .familyForm>strong{color:#9af4dc;overflow-wrap:anywhere}
+@media(max-width:540px){#playerButton.parentActive svg,#playerButton.parentActive span:last-child{display:none}#playerButton.parentActive:before{padding:2px 3px}}

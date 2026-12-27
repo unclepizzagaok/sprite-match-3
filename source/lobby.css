@@ -1,0 +1,291 @@
+/* Keep the account and companion shortcuts next to the brand. */
+main>header{position:relative;z-index:9;display:flex;flex-wrap:nowrap;align-items:center;gap:12px}
+main>header .gameBrand{width:auto;flex:0 1 276px}
+main #playerBar{order:0;margin-left:auto;flex:0 1 auto;min-width:0}
+main #playerBar button,main header nav .pill{min-height:44px;padding:7px 15px;font-size:15px;gap:7px;white-space:nowrap}
+main header nav{gap:10px}
+.moreWrap{position:relative}
+#moreMenu{position:absolute;right:0;top:calc(100% + 8px);width:min(282px,88vw);max-height:74svh;overflow:auto;overscroll-behavior:contain;background:linear-gradient(150deg,#153c59,#061b31);border:1px solid #e0c78b99;box-shadow:0 16px 46px #0009;padding:9px;border-radius:20px}
+#moreMenu button{width:100%;min-height:47px;display:flex;align-items:center;gap:10px;justify-content:flex-start;padding:10px 14px;color:#f7f4dd;text-align:left;font-size:16px;border-radius:12px}
+#moreMenu button:hover,#moreMenu button:focus-visible{background:#28516b}
+#moreMenu button:after{content:'›';margin-left:auto;color:#aadbdc}
+#moreMenu svg{height:20px;width:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+#moreMenu #rankButton{color:#ffdc89}
+#moreMenu #familyButton{color:#9ff3dc;border-top:1px solid #acdce333}
+#moreMenu .miniCalendar{display:block;background:#06223a;margin:3px 0}
+#moreMenu .miniCalendar:after{display:none}
+#weekMini{font-size:13px;color:#acd5df;margin-top:4px}
+#weekMini>div{display:flex;justify-content:space-between;margin-top:8px}
+#weekMini b{display:grid;place-items:center;border-radius:50%;width:25px;height:25px;background:#183b55}
+#weekMini .lit{color:#073042;background:#96ebd8}
+#weekMini [aria-current]{outline:1px solid #ffdf85;outline-offset:1px}
+.lobby{align-items:center;grid-template-columns:minmax(0,1fr) minmax(390px,45%);gap:5%}
+.lobby .hero{min-width:0}
+.lobby .hero .pet{width: min(94%,49vh,470px);max-height:47vh;object-fit:contain}
+.lobby .hero .pet.windMouse{margin:0 auto 12px}
+.lobby .hero .pickParty{min-height:40px;padding:7px 14px}
+.lobby .hero .energy{min-height:46px}
+.card.launchPanel{padding:0;overflow:hidden;align-self:center;border-radius:26px;box-shadow:0 20px 55px #01132b57,inset 0 1px #ffffff21;background:linear-gradient(145deg,#123552fa,#061d34fa)}
+.launchPanel .stageMap{position:relative;isolation:isolate;width:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;padding:24px 25px 15px;min-height:clamp(145px,21vh,202px);background:linear-gradient(0deg,#0f304c 0%,#09233c94 58%,#051d3330),var(--panorama) center 48%/cover;gap:6px;border-radius:0;color:#fff3cf;text-shadow:0 2px 6px #011224}
+.stageMap:hover .mapName span,.stageMap:focus-visible .mapName span{background:#225574}
+.stationLine{font-size:15px;font-weight:650;color:#def7ff}
+.mapName{font:900 34px/1.25 "Songti SC",serif;letter-spacing:2px}
+.mapName span{position:absolute;top:15px;right:17px;background:#061a33cc;backdrop-filter:blur(6px);border:1px solid #b8e8fc73;border-radius:20px;letter-spacing:0;padding:8px 14px;font:600 15px system-ui}
+.routeLine,.routeMarks{display:flex;align-items:center}
+.routeLine{width:100%;gap:16px;margin-top:7px;font-weight:700;font-size:14px}
+.routeMarks{position:relative;flex:1;justify-content:space-between}
+.routeMarks:before{content:'';position:absolute;left:5px;right:5px;height:2px;background:#a7c9e25e;z-index:-1}
+.routeMarks i{display:block;width:11px;height:11px;border-radius:50%;background:#203d56;border:2px solid #7395ae}
+.routeMarks i:last-child{border-radius:3px;transform:rotate(45deg)}
+.routeMarks .past{border-color:#a0f9dd;background:#63dcbc}
+.routeMarks .here{width:15px;height:15px;background:#ffe699;border-color:#fff5c9;box-shadow:0 0 0 4px #ffbd534f,0 0 16px #ffc452}
+.guardianHint{color:#ffdc94;font-size:14px}
+.launchBody{padding:5px 24px 24px}
+.launchPanel .subjects{margin:0 0 12px}
+.launchPanel .subjects button{min-height:43px;font-size:16px}
+.practicePick{min-height:70px;width:100%;border-radius:15px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border:1px solid #6597b75c;background:#1b405a;text-align:left}
+.practicePick:hover{background:#27536f}
+.practicePick b{font-size:18px;color:#ffefcf}
+.practicePick small{display:block;font-size:14px;color:#c0d9eb;margin-top:3px}
+.practicePick strong{color:#99f3de;font-size:15px}
+.launchBody .actions{margin-top:18px;gap:11px}
+.launchBody .actions button{margin:0;display:flex;align-items:center;justify-content:center;border-radius:16px;min-height:64px;letter-spacing:0;white-space:nowrap}
+.launchBody .lessonStart{min-height:60px}
+.launchBody details summary{min-height:28px;cursor:pointer}
+#mathOptions .choice{min-width:0;padding:9px 2px;min-height:46px;font-size:15px;letter-spacing:0}
+#modeError:empty{display:none}
+#modeError{color:#ffb7af}
+#applyPractice{margin-top:18px}
+@media(max-width:850px){
+ .lobby{gap:3%;grid-template-columns:minmax(0,1fr) minmax(360px,49%)}
+ .launchBody{padding:6px 15px 16px}
+}
+@media(max-width:780px){
+ main>header{gap:6px}
+ main>header .gameBrand{flex-basis:min(35vw,225px)}
+ main header nav{gap:5px}
+ main #playerBar button,main header nav .pill{font-size:14px;padding:6px 10px;gap:4px}
+ .lobby{grid-template-columns:100%;gap:15px;max-width:510px;margin:auto}
+ .lobby .hero .pet{width:min(29svh,60vw);max-height:245px;margin:-5px auto 0}
+ .lobby .hero .pet.windMouse{width:min(32svh,77vw);max-height:28svh;margin:0 auto 8px}
+ .lobby .shadow{margin:0 auto 8px}
+ .lobby .hero .energy{margin-top:6px}
+ .launchPanel .stageMap{min-height:118px;padding:14px 18px 12px;gap:2px}
+ .mapName{font-size:26px}
+ .stationLine{font-size:14px}
+ .mapName span{top:13px;right:14px;font-size:14px}
+ .launchPanel .subjects button{font-size:14px;min-height:40px}
+ .launchBody .actions{margin-top:12px}
+ .launchBody .actions button{min-height:54px}
+ .practicePick{min-height:58px;padding:7px 13px}
+ .practicePick b{font-size:16px}
+ .practicePick small{font-size:13px}
+}
+@media(max-width:540px){
+ main>header .gameBrand{flex:1 0 120px;max-width:190px}
+ main header nav .bookKey{width:44px;padding:0;justify-content:center}
+ main header nav .bookKey span,#playerBar #playerButton svg{display:none}
+ main #playerBar button,main header nav .pill{font-size:13px;padding:6px 8px}
+ #playerName{max-width:5.7em}
+ #mathOptions .choice{font-size:14px}
+}
+@media(max-width:370px){
+ main>header{gap:4px}
+ main header nav .pill{min-width:44px;padding:5px}
+ main #playerBar button{padding:5px}
+ #playerName{max-width:4.6em}
+ .launchBody{padding:4px 10px 12px}
+ .launchBody .actions{gap:6px}
+ #mathOptions .choice{font-size:13px}
+}
+@media(max-height:735px) and (max-width:780px){
+ .lobby{gap:9px}
+ .lobby .hero .pet,.lobby .hero .pet.windMouse{height:clamp(90px,19svh,140px);width:auto;max-width:65vw;margin:0 auto}
+ .lobby .shadow{display:none}
+ .launchPanel .stageMap{min-height:86px;padding:9px 14px}
+ .mapName{font-size:22px}
+ .routeLine{margin-top:4px}
+ .launchPanel .subjects{margin-bottom:7px}
+ .launchBody .actions{margin-top:7px}
+ .launchBody .actions button{min-height:48px}
+}
+@media(max-width:780px) and (max-height:820px){
+ .lobby .hero .pet{max-height:24svh}
+ .lobby .hero .pet.windMouse{max-height:22svh}
+}
+@media(max-width:780px) and (max-height:735px){
+ main:has(.lobby){padding:8px 0;gap:7px}
+ .lobby .hero .energy{margin:4px auto 0}
+ .lobby .hero .level{margin-top:2px;margin-bottom:0}
+ .lobby .hero .pet,.lobby .hero .pet.windMouse{height:clamp(82px,18svh,132px)}
+ .lobby .hero .pickParty{min-height:36px}
+ .lobby .hero .level:has(.pickParty){padding-block:4px}
+ main:has(#playBudget:not([hidden])) .lobby .hero .pet{max-height:14svh}
+}
+#moreMenu button:focus-visible,.lobby button:focus-visible,#mathOptions button:focus-visible{outline:3px solid #ffdb88;outline-offset:-3px}
+#mathOptions .choice[aria-pressed=true]{background:linear-gradient(140deg,#b9fae6,#70dfcd);border-color:#c5fff2;color:#092f40;box-shadow:inset 0 -3px #41bcaa;font-weight:800}
+@media(max-width:370px){main #playerBar button{font-size:12px;gap:2px}}
+
+.landRoute{display:none}
+@media(min-width:1001px){
+ main:has(.lobby){width:min(91%,1520px);padding-block:clamp(18px,3svh,40px);gap:clamp(12px,2svh,22px);justify-content:flex-start}
+ main:has(.lobby) #stage{display:grid;align-items:center;flex:1}
+ main:has(.lobby) footer:empty{display:none}
+ main:has(.lobby) .gameBrand{flex-basis:clamp(256px,20vw,330px)}
+ .lobby{grid-template-columns:minmax(0,1fr) 51%;gap:4%;width:100%}
+ .lobby .hero .pet{width:min(98%,55svh,610px);max-height:53svh}
+ .lobby .hero .pet.windMouse{width:min(98%,67svh,660px);max-height:46svh}
+ .lobby .hero .level{font-size:clamp(18px,1.5vw,23px)}
+ .lobby .hero .shadow{width:68%}
+ .lobby .hero .energy{max-width:clamp(370px,30vw,455px)}
+ .lobby .launchPanel{border-radius:30px;box-shadow:0 22px 60px #03142763,0 0 0 4px #0a23382e}
+ .launchPanel .stageMap{min-height:clamp(248px,min(43svh,26vw),460px);padding:0 5% 19px;gap:3px;position:relative;background:linear-gradient(to top,#0e304b 0%,#09223bbc 18%,#00172a18 46%,transparent 80%),var(--panorama) center top/cover}
+ .launchPanel .stageMap:focus-visible{outline-offset:-5px}
+ .lobby .mapName{font-size:clamp(32px,2.6vw,42px);line-height:1.1}
+ .lobby .mapName span{top:18px;right:4%;padding:9px 18px;font-size:16px;border-color:#ffe7a6a8;color:#ffe9ae}
+ .lobby .stationLine{font-size:clamp(15px,1.15vw,19px)}
+ .lobby .routeMarks{display:none}
+ .lobby .routeLine{position:absolute;right:5%;bottom:21px;width:auto;font-size:17px;color:#fff0bf}
+ .lobby .guardianHint{position:absolute;right:5%;bottom:51px;font-size:14px}
+ .landRoute{display:block;position:absolute;inset:0;pointer-events:none}
+ .landRoute svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff3ca;stroke-linecap:round;stroke-width:3;stroke-dasharray:2 7;filter:drop-shadow(0 1px 2px #001025)}
+ .landRoute .passed{stroke:#7dffe2;stroke-dasharray:none}
+ .landPin{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:clamp(25px,2vw,35px);aspect-ratio:1;border:2px solid #b8e4f2;border-radius:50%;font:800 clamp(13px,1vw,16px) system-ui;color:#e7f6ff;background:linear-gradient(#305577,#102943);box-shadow:0 3px 0 #09233b,0 4px 9px #0617318a;text-shadow:none}
+ .landPin.visited{background:#80f2d6;border-color:#d7fff6;color:#073957}
+ .landPin.summit{width:clamp(48px,4.3vw,74px);background:radial-gradient(#426487,#161e3b);border-color:#ffdf9b}
+ .landPin img{width:90%;height:90%;object-fit:contain}
+ .landPin small{position:absolute;top:93%;color:#ffecb0;font:700 13px system-ui;background:#091e36ed;white-space:nowrap;padding:3px 10px;border-radius:20px}
+ .landPin.reached{color:#482a0b;background:linear-gradient(#fff6ae,#ffbc3a);border-color:#fffbd7;box-shadow:0 0 0 4px #ffa2266b,0 0 22px 4px #ffbb45;transform:translate(-50%,-50%) scale(1.23)}
+ .landPin.reached:before{content:'';position:absolute;bottom:calc(100% + 9px);border:7px solid transparent;border-top:10px solid #ffe28a;filter:drop-shadow(0 2px 2px #092337)}
+ .launchBody{padding:7px 5% clamp(19px,3svh,32px)}
+ .launchBody .subjects button{font-size:17px}
+}
+@media(min-width:1001px) and (max-height:800px){
+ main:has(.lobby){padding-block:14px;gap:10px}
+ main:has(.lobby) .gameBrand{flex-basis:235px}
+ .launchPanel .stageMap{min-height:clamp(217px,40svh,310px);padding-bottom:14px}
+ .launchPanel .mapName{font-size:31px}
+ .launchBody .actions{margin-top:11px}
+ .launchBody .actions button{min-height:55px}
+ .launchBody .practicePick{min-height:60px;padding-block:6px}
+ .launchPanel .subjects{margin-bottom:9px}
+}
+@media(min-width:1001px) and (max-height:700px){
+ .landRoute{bottom:7%}
+ .lobby .mapName{font-size:28px}
+ .lobby .mapName span{top:10px;padding:7px 14px}
+ .landPin.summit{width:46px}
+ .lobby .guardianHint{bottom:43px}
+ .lobby .routeLine{bottom:14px}
+}
+
+/* Polished enamel controls with a shared rim and press depth. */
+main header nav .pill,main #playerBar #playerButton{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ height:48px;min-height:44px;padding:0 17px;border-radius:16px;
+ border:1px solid transparent;color:#fff2ce;font:700 16px/1.2 system-ui,sans-serif;
+ background:linear-gradient(175deg,#315878,#153854 50%,#102841 95%) padding-box,
+ linear-gradient(155deg,#fff1b6,#78b4d3 48%,#6f92ba 70%,#ffdb8d) border-box;
+ box-shadow:inset 0 2px 1px #a7f4ff26,inset 0 -3px 0 #06193073,0 3px 0 #051a30b3,0 6px 14px #08193759;
+ text-shadow:0 1px 2px #041b3b
+}
+main header nav .pill:hover,main #playerBar #playerButton:hover,#moreButton[aria-expanded=true]{filter:brightness(1.15);box-shadow:inset 0 0 0 1px #ffe89f85,0 2px 0 #001632,0 0 15px #80ffec4a}
+main header nav .navGem,main #playerBar #playerButton .navGem{display:block;flex:none;width:27px;height:27px;stroke:none;filter:drop-shadow(0 2px 1px #06173499)}
+main #playerBar #playerButton{padding-left:10px;padding-right:15px}
+main #playerButton.parentActive:before{order:1;color:#55320d;font-size:12px;border-radius:7px;background:linear-gradient(#fff2b2,#ffbd59);text-shadow:none;padding:4px 6px}
+.accountArrow{order:2;width:7px;height:7px;flex:none;border:solid #ffe4a0;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin:0 1px 0 3px}
+main header button:focus-visible{outline:3px solid #a2fff1;outline-offset:3px}
+.launchBody .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.launchBody .actions .playMode{
+ --hi:#fff0b8;--mid:#ffda87;--low:#f9b554;--rim:#a86424;--ink:#57300d;
+ width:100%;min-width:0;gap:9px;padding:5px 8px;font:850 clamp(17px,1.48vw,23px)/1.15 system-ui,sans-serif;
+ color:var(--ink);text-shadow:0 1px #ffffff63;border:1px solid var(--hi);border-radius:17px;
+ background:linear-gradient(116deg,transparent 23%,#ffffff3b 23.5%,transparent 45%),linear-gradient(175deg,var(--hi),var(--mid) 49%,var(--low));
+ box-shadow:inset 0 0 0 3px #ffffff42,inset 0 0 0 4px color-mix(in srgb,var(--rim) 45%,transparent),0 4px 0 var(--rim),0 7px 12px #00152980
+}
+.launchBody .playMode.choice{--hi:#c4fff4;--mid:#82ebdc;--low:#48cbbf;--rim:#13776f;--ink:#073e48}
+.launchBody .playMode.go:before,.launchBody .playMode.go:after{display:none}
+.playMode svg{width:1.35em;height:1.35em;flex:none;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.playMode svg circle,.playMode.choice svg path:last-child{fill:var(--hi)}
+.launchBody .playMode small{font:750 13px/1 system-ui,sans-serif;border-radius:7px;background:#fffeee70;color:inherit;min-width:46px;padding:6px 5px}
+.launchBody .playMode:active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 0 0 3px #ffffff42,0 1px 0 var(--rim)}
+@media(max-width:1050px){
+ .launchBody .actions{gap:10px}
+ .launchBody .actions .playMode{gap:5px}
+ .launchBody .playMode small{min-width:37px;font-size:12px;padding:5px 3px}
+}
+@media(max-width:780px){
+ main header nav .pill,main #playerBar #playerButton{height:44px;padding:0 10px;gap:6px;font-size:14px;border-radius:14px}
+ main header nav .navGem,main #playerBar #playerButton .navGem{width:23px;height:23px}
+}
+@media(max-width:540px){
+ main header nav .pill{width:44px;padding:0}
+ main header nav .pill span,main #playerBar #playerButton .navGem{display:none}
+ main #playerBar #playerButton{padding:0 9px;gap:4px;font-size:13px}
+ main #playerBar #playerButton.parentActive{padding:0 6px}
+ main #playerButton.parentActive #playerName{max-width:5em}
+ .launchBody .actions .playMode{font-size:16px;gap:4px;padding:5px 2px}
+}
+@media(max-width:370px){
+ main #playerBar #playerButton{font-size:12px;padding:0 6px}
+ main #playerButton.parentActive #playerName{max-width:3em}
+ .launchBody .actions .playMode{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;gap:1px 5px;font-size:16px}
+ .playMode svg{grid-row:span 2;width:24px;height:24px}
+ .launchBody .playMode small{background:transparent;padding:0}
+}
+@media(max-width:370px){
+ main #playerBar #playerButton.parentActive{padding:0 4px;gap:3px}
+ main #playerBar #playerButton.parentActive:before{padding:3px;font-size:11px}
+}
+
+/* A single portrait / gauge / action layout in the lobby, both play modes and results. */
+button.energy.partnerMeter:has(.face){
+ display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:15px;
+ padding:9px 15px 9px 12px;min-height:66px;container-type:inline-size
+}
+.partnerMeter:not(.switchReady):not(.mouseMeter){
+ background:linear-gradient(110deg,color-mix(in srgb,var(--tint) 17%,#0d1d39),#0e233c 64%,#192a46);
+ border-color:color-mix(in srgb,var(--tint) 75%,#152137);box-shadow:inset 0 1px 0 #f4dbff29
+}
+.energy.partnerMeter .face{width:46px;height:46px;object-fit:contain;transform:none;filter:drop-shadow(0 1px 4px color-mix(in srgb,var(--tint) 32%,transparent))}
+.energy.partnerMeter .face.windMouse{border:0;box-shadow:none;background:none;border-radius:10px}
+.meterTrack{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.meterLabel,.meterAction{display:flex;align-items:center;white-space:nowrap}
+.meterLabel{justify-content:space-between;font-size:16px;line-height:1.35;gap:2px 6px;flex-wrap:wrap}
+.meterLabel b{font-weight:600;color:#f2f6ff}
+.meterLabel .typeChip{border:0;background:none;padding:0;gap:4px;font-size:inherit}
+.meterLabel .typeSymbol{width:20px;height:20px}
+.energy.partnerMeter .meterTrack .bars{gap:4px;padding:0}
+.meterTrack .bars i{height:7px;transform:none;background:#40536c;border-radius:8px}
+.partnerMeter:not(.switchReady) .bars i.full{background:linear-gradient(90deg,color-mix(in srgb,var(--tint) 75%,#5569ff),var(--tint));box-shadow:0 0 6px color-mix(in srgb,var(--tint) 40%,transparent)}
+.meterAction{gap:6px;padding:6px 12px;min-height:34px;background:color-mix(in srgb,var(--tint) 14%,#152741);color:#f5fbff;border:1px solid color-mix(in srgb,var(--tint) 44%,transparent);border-radius:12px;font-size:15px;font-weight:700}
+.meterAction span{font-size:19px;line-height:1}
+.energy.giantMeter .cannonInfo{background:#533c6c;border-color:#dfb1f066}
+.powerCard>.go+.reel{margin-top:18px}
+.reel .reelStep{gap:12px}
+.reel .reelStep img{flex:none;object-fit:contain}
+@media(max-width:400px),(max-height:650px){
+ button.energy.partnerMeter:has(.face){grid-template-columns:38px minmax(0,1fr) auto;padding:7px 10px;gap:11px;min-height:56px}
+ .energy.partnerMeter .face{width:38px;height:38px}
+ .meterTrack{gap:5px}.meterLabel{font-size:14px}.meterLabel b{font-size:13px}
+ .meterAction{font-size:14px;padding:4px 9px;gap:5px}
+ .reel .reelStep{gap:9px}
+}
+@container (max-width:305px){
+ .meterAction,.switchReady .meterAction.switchAction{font-size:13px;padding:4px 7px;gap:4px}
+ .switchReady .meterAction.switchAction:before{display:none}
+ .meterLabel{font-size:14px}.meterLabel b{font-size:13px}
+ .energy.extension .meterLabel{font-size:13px}
+ .energy.extension .meterLabel b{font-size:12px}
+ .energy.partnerMeter .meterTrack .bars{gap:3px}
+}
+@container (max-width:245px){
+ .energy.extension .meterLabel{font-size:12px;flex-wrap:wrap;gap:1px 5px}
+ .meterAction{padding-inline:5px}
+}
+@container (max-width:265px){
+ .energy.extension .meterLabel{font-size:12px;column-gap:4px}
+ .energy.extension .meterAction{padding-inline:5px;font-size:12px}
+}
+:is(.launchPanel .stageMap,.voyage)[data-phase="1"]{box-shadow:inset 0 8px 48px #a4183d77,inset 0 3px #ff955e}
+:is(.launchPanel .stageMap,.voyage)[data-phase="2"]{box-shadow:inset 0 8px 48px #894cff88,inset 0 3px #d7aeff}

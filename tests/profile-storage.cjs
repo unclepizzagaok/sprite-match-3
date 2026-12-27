@@ -1,0 +1,30 @@
+const {asPlayer,confirmPassword}=require('./login-helper.cjs')
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
+const assert=require('node:assert/strict'),path=require('node:path')
+;(async()=>{
+ const b=await chromium.launch({channel:'chrome',headless:true})
+ try{
+ const p=await b.newPage()
+ await p.goto(require('url').pathToFileURL(path.resolve(__dirname,'../index.html')).href)
+ const ev=x=>p.evaluate(x)
+ await asPlayer(p,'A');await ev('book()')
+ await p.setInputFiles('#photo',path.resolve(__dirname,'../assets/pet0.png'))
+ await p.waitForFunction(()=>state.pet===3&&!!state.photo)
+ assert.ok(await ev("localStorage.getItem(key)===null && readPlayer(userKey('A')).player.photo===state.photo"))
+ await asPlayer(p,'B')
+ assert.ok(await ev("!state.photo&&state.pet===8"))
+ await asPlayer(p,'A')
+ assert.ok(await ev("state.pet===3&&state.photo.startsWith('data:image/')"))
+ await ev("localStorage.setItem(userKey('C'),'{');localNames();changePlayer(userKey('C'))")
+ assert.ok(await ev("state.username==='A'&&localStorage.getItem(userKey('C'))==='{'&&!!$('#loginError').textContent"))
+ await ev(`dialog.close()
+ const write=Storage.prototype.setItem
+ Storage.prototype.setItem=function(){throw Error('quota')}
+ selectMode('max',50);localNames();changePlayer(userKey('B'))
+ Storage.prototype.setItem=write`)
+ assert.ok(await ev("dirty && state.username==='A' && !$('#saveAlert').hidden && readPlayer(userKey('B')).player.max===20"))
+ await asPlayer(p,'B')
+ assert.ok(await ev("state.username==='B' && !dirty && readPlayer(userKey('A')).player.max===50 && !state.photo"))
+ console.log('PASS private photo saves, broken record preserved, blocked switch on quota error, recovery')
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

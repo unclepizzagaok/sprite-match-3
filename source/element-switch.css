@@ -1,0 +1,23 @@
+.mouseMeter{--tone:#842f16;isolation:isolate;min-height:54px}
+.mouseMeter[data-type="1"]{--tone:#075f9d}
+.mouseMeter[data-type="2"]{--tone:#815311}
+.mouseMeter:not(.switchReady){background:linear-gradient(112deg,var(--tone),#0b213a 52%,#102941)}
+.mouseMeter .typeChip{display:inline-flex;align-items:center;gap:4px;flex:none;border-radius:12px;background:#071931db;padding:4px 7px 4px 4px;font-size:16px;font-weight:800;white-space:nowrap;border:1px solid var(--tint)}
+.typeSymbol{width:25px;height:25px;flex:none;vertical-align:middle}
+.element .typeSymbol{margin-right:6px}
+.mouseMeter .face{filter:drop-shadow(0 0 5px var(--tint))}
+.typeScene{position:absolute;z-index:1;inset:0 0 0 47px;display:grid;place-items:center;background:linear-gradient(90deg,transparent,var(--tone) 15%,#092248 96%);pointer-events:none;animation:swapBanner 1.65s both;overflow:hidden;border-radius:11px}
+.typeScene .elementArt{position:absolute;width:100%;height:100%;inset:0}
+.typeFlash{display:flex;align-items:center;gap:6px;padding:2px 12px 2px 5px;border-radius:20px;background:#071c35ed;color:white;border:1px solid var(--tint);font-size:16px;font-weight:800;letter-spacing:1px;position:relative;box-shadow:0 1px 12px #00122a88}
+.typeFlash .typeSymbol{width:32px;height:32px}
+.surf{animation:swapWave 1.05s linear infinite}
+.spray{animation:swapSpray .85s ease-out infinite}
+.embers{transform-origin:50% 100%;animation:swapFlame .47s ease-in-out infinite alternate}
+.arcs{filter:drop-shadow(0 0 5px #ffcb38);animation:swapBolt .55s ease-out infinite alternate}
+@keyframes swapBanner{0%{opacity:.3;transform:translateX(-7%)}12%,79%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes swapWave{from{transform:translateX(-100px)}to{transform:none}}
+@keyframes swapSpray{from{transform:translate(-4px,21px);opacity:.4}65%{opacity:1}to{transform:translate(8px,-9px);opacity:0}}
+@keyframes swapFlame{from{transform:scaleY(.74) skewX(-6deg)}to{transform:scaleY(1.2) skewX(8deg)}}
+@keyframes swapBolt{0%{stroke-dasharray:45 12;stroke-dashoffset:52;transform:translateY(-4px)}100%{stroke-dasharray:60 0;stroke-dashoffset:0;transform:translateY(4px)}}
+@media(max-width:410px){.mouseMeter .typeChip{font-size:14px;gap:2px;padding:4px}.mouseMeter .typeChip svg{width:21px;height:21px}.mouseMeter .switchAction{font-size:13px}.mouseMeter.switchReady .switchAction{padding:4px 6px}}
+@media(max-width:355px){.energy.mouseMeter:has(.face){gap:4px;padding:4px 6px}.mouseMeter .typeChip{font-size:13px}.mouseMeter.switchReady .switchAction:before{display:none}.mouseMeter .bars{min-width:28px}.typeScene{left:38px}}

@@ -1,0 +1,36 @@
+.voyage{aspect-ratio:1.06;background:linear-gradient(#0110230d,#04132a42),var(--land) center/cover;isolation:isolate;border:1px solid #77afc66b}
+.voyage>svg{pointer-events:none;stroke-linecap:round;fill:none;stroke-linejoin:round}
+.port{width:clamp(36px,10vw,45px);height:clamp(36px,10vw,45px);box-shadow:0 3px 0 #03172b,0 5px 12px #03172ba8;border-color:#92aebd;color:#d7ebf7;font-size:16px;font-weight:800}
+.port.past{border-color:var(--water);color:var(--water);background:#10364c}
+.port b{position:absolute;right:-5px;top:-7px;border-radius:50%;background:#9bffce;color:#093251;font-size:12px;width:17px;height:17px}
+.port.now{background:linear-gradient(#fff1a7,#ffbb47);border-color:white;color:#593207;outline:2px solid #ffbd42;outline-offset:3px;animation:starGlow 2s infinite alternate}
+@keyframes starGlow{to{box-shadow:0 0 0 9px #ffe89630,0 0 22px #ffe988}}
+.port.now b{top:-22px;background:transparent;right:calc(50% - 9px);color:#fff0a5;text-shadow:0 2px 2px #301b05}
+.port:last-of-type{width:clamp(51px,14vw,68px);height:clamp(51px,14vw,68px);border:2px solid #ffe4a1;background:radial-gradient(#4c5774,#151c3a)}
+.port:last-of-type img{height:95%;width:95%;position:absolute}
+.port:last-of-type small{top:103%;font-size:12px;padding:1px 5px}
+.zoneCount{position:absolute;top:6%;left:6%;padding:3px 11px;background:#06172cce;color:#fff5cb;border-radius:20px;font-size:14px}
+#place{font-weight:600;color:#ffebc1;min-height:1.6em;margin:12px 0 5px}
+.tripBadges,.surprise{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.tripBadges{margin:10px 0 12px}
+.tripBadges button,.tripBadges span{border:1px solid #45748c;background:#1c4056;padding:7px 4px;flex:1;border-radius:10px;text-align:center;font-size:13px;color:#ffe59a}
+.tripBadges small{font-size:12px}
+.tripBadges span{color:#b8d1eb}
+dialog:has(.voyage) .go{font-size:19px;margin-top:12px;padding:9px}
+dialog:has(.voyage){max-height:95svh}
+.surprise{width:100%;margin:7px auto;padding:8px 13px;background:linear-gradient(110deg,#213f59,#174949);color:#fff7cb;font-size:15px;font-weight:bold;border:1px solid #f8d789;border-radius:13px;animation:meet .64s ease-out}
+.surprise b{color:#a2ffdd;font-size:14px}
+@keyframes meet{from{transform:translateY(6px);box-shadow:0 0 24px #ffdc78}to{transform:none}}
+.miniLine,.miniField{display:grid;gap:10px}
+.miniLine{grid-auto-flow:column;justify-content:center}
+.miniLine span{font-size:23px;border:1px solid #86a0b9;border-radius:13px;display:grid;place-items:center;width:46px;height:46px}
+.miniLine span.collected{background:#8df5c6;color:#153445}
+.miniLine span:first-child:not(.collected),.miniLine .collected+span:not(.collected){border-color:#ffda70;box-shadow:0 0 10px #ffda7055}
+.miniField{padding:22px;margin-top:16px;border-radius:16px;background:linear-gradient(#04152e66,#05183166),var(--land) center/cover;grid-template-columns:repeat(var(--cols),1fr)}
+.miniField button{font-size:21px;font-weight:700;border-radius:20px;border:2px solid #86ffe1;background:#0d2848cc;min-height:70px}
+.miniField button span{display:block;font-size:32px}
+.miniField button:disabled{opacity:.3}
+.mini p,.souvenir{text-align:center}.mini .pill{margin:auto}.souvenir span{display:block;font-size:80px;color:#ffe998;filter:drop-shadow(0 0 15px #ffda7099)}
+@media(max-width:370px){.tripBadges button{font-size:11px}.tripBadges small{font-size:10px}.miniField{padding:11px}.port{width:31px;height:31px}.port:last-of-type{width:43px;height:43px}}
+@media(max-height:740px) and (min-width:470px){dialog:has(.voyage){width:min(430px,96vw);padding:17px}.mapInfo{margin:5px 0}.islands{margin:7px 0}}
+html:has(dialog[open] :is(.mini,.souvenir)){overflow:hidden;overscroll-behavior:none}

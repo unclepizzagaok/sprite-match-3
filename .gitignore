@@ -1,0 +1,11 @@
+/index.html
+/public/
+/*.png
+/.backup/
+/node_modules/
+.DS_Store
+__pycache__/
+.env*
+*.log
+.vercel/
+.netlify/

@@ -1,0 +1,81 @@
+.coin{width:21px;height:21px;flex:none;vertical-align:middle}
+.pointStrip,.pointsResult{background:linear-gradient(110deg,#463220,#232e3d 66%,#173449);border:1px solid #f4c57669;color:#ffe5a4;border-radius:13px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.pointStrip,.pointStrip span,.pointsResult>div{display:flex;align-items:center;gap:6px}
+.pointStrip{justify-content:space-between;padding:4px 10px;min-height:36px;margin:8px 0}
+.pointStrip b,.pointsResult b{font:bold 21px Georgia,serif;color:#ffdf79}
+.pointStrip .pointsDelta{color:#a7ebe1;font-size:14px;white-space:pre}
+.pointStrip .justEarned{color:#fff2ad;font-weight:800;animation:pointsPop .48s ease-out}
+@keyframes pointsPop{0%{transform:translateY(4px) scale(.85)}45%{transform:translateY(-2px) scale(1.12)}100%{transform:none}}
+.pointsResult{margin:13px 0;padding:11px 9px}
+.pointsResult>div{justify-content:center}
+.pointsResult>div b{font-size:29px}
+.pointsResult small{display:block;margin-top:6px;color:#d3e8eb;font-size:13px}
+.pointsResult details{font-size:14px;background:#081a2d80;margin-top:8px;padding:7px 10px}
+.pointList{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px 0 4px;text-align:right}
+.pointList span:nth-child(3n+1){text-align:left}
+.pointList b{font:inherit;color:#ffdb77}
+.pointLifetime{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:#ffe5a4}
+@media(max-width:365px){.pointStrip{padding:4px 6px;font-size:13px}.pointStrip b{font-size:17px}.pointStrip .pointsDelta{font-size:12px}}
+@media(max-height:790px){.pointStrip{margin:5px 0;min-height:30px}.quiz .math{margin:7px 0}.quiz.link .formula{margin:5px 0}}
+
+/* Completed rounds only. Shield questions and loss screens share .result. */
+.card.winCard{width:min(494px,100%);padding:22px 26px 12px;text-align:center;display:flex;flex-direction:column;gap:12px}
+.winHero{display:flex;align-items:center;justify-content:center;gap:18px;text-align:left;background:radial-gradient(ellipse at 23% 56%,#48deee24,transparent 51%)}
+.winCard .winPet{width:36%;height:112px;object-fit:contain;flex:none}
+.winCard .winPet.windMouse{height:auto;max-height:112px;border-radius:24%;border-width:2px}
+.winHero h2{font-size:clamp(21px,5.7vw,30px);letter-spacing:1px;line-height:1.25;color:#ffebb6}
+.winName{margin:6px 0 3px;color:#e0f5ff;font-weight:650;font-size:16px}
+.winHero b{color:#8ef3d7;font-size:16px}
+.winCard .rosterNote,.winCard .newSkill,.winCard .saveNotice{margin:0;color:#ffe0a4}
+.roundTotals,.roundTotals>div,.roundTotals b,.dailyLine,.peekRound,.winLinks,.scoreDetails summary{display:flex;align-items:center}
+.roundTotals{padding:12px 0;border:1px solid #9dcffa33;border-radius:15px;background:#061c32a6}
+.roundTotals>div{flex:1;justify-content:center;gap:9px;font-size:14px;color:#c1daea}
+.roundTotals>div+div{border-left:1px solid #91b2cc55}
+.roundTotals b{gap:4px;color:#ffe18b;font:bold 26px/1.1 Georgia,serif;font-variant-numeric:lining-nums}
+.roundTotals>div+div b{color:#99f7e5}
+.winCard .continueRound{margin:1px 0 0;min-height:60px;border-radius:16px;font:900 23px/1.2 system-ui,sans-serif;letter-spacing:1px;position:relative}
+.winCard .continueRound:before,.winCard .continueRound:after{display:none}
+.continueRound span{position:absolute;right:7%;font:700 26px/1 system-ui}
+.peekRound{width:100%;border-radius:15px;min-height:56px;gap:9px;padding:9px 16px;border:1px solid #68d6e7b0;background:linear-gradient(90deg,#082d48f7,#092b46a1 52%,#062342a8),var(--sky) center 58%/cover;color:#efffff;text-shadow:0 1px 3px #001d38}
+.peekRound span{font-size:18px;font-weight:750}
+.peekRound small{margin-left:auto;font-size:15px;color:#c4f5ff}
+.peekRound b{font-size:24px;color:#99f6ef}
+.peekRound:hover{border-color:#b0fff8}
+.nextScene{border-radius:14px;display:flex;align-items:flex-end;padding:16px;min-height:145px;background:linear-gradient(transparent,#001c37ed),var(--sky) center/cover;font-weight:700}
+.nextBoss{color:#ffe198}
+.dailyLine{justify-content:space-evenly;color:#c3d9e7;font-size:14px;padding:3px 0;white-space:nowrap}
+.dailyLine b{color:#85e9ce}
+.dailyLine span{border-left:1px solid #809db866;padding-left:4%}
+.dailyLine strong{color:#fff}
+.winCard .winPower .energy{margin:0 auto;box-shadow:none}
+.winCard .winPower .switchReady{animation:none;box-shadow:0 0 9px #ffca4130}
+.winPower>small{color:#a9c9de;display:block;margin:0 0 5px}
+.winCard .surprise{margin:0 auto}
+.winCard .scoreDetails{margin:0;background:#071e35a6;padding:0 14px;border-radius:12px;font-size:14px}
+.scoreDetails summary{min-height:43px;justify-content:space-between;cursor:pointer;gap:8px;color:#c7e2f1}
+.scoreDetails summary span{font-weight:400;margin-left:auto}
+.scoreDetails summary:after{content:'⌄';font-size:18px}
+.scoreDetails[open] summary:after{transform:rotate(180deg)}
+.scoreDetails p{margin:5px 0 12px;color:#dff2fd}
+.winLinks{justify-content:center;gap:18px}
+.winLinks button{background:none;color:#b8d6eb;font-size:15px;font-weight:550;min-height:40px;padding:4px 10px;border:none;box-shadow:none}
+.winLinks button:hover{color:white;text-decoration:underline}
+@media(max-width:500px),(max-height:750px){
+ .card.winCard{padding:15px 14px 7px;gap:10px}
+ .winCard .winPet{height:88px}
+ .winHero{gap:12px}
+ .winName,.winHero b{font-size:14px}
+ .winCard .continueRound{min-height:54px;font-size:21px;padding:9px}
+ .peekRound{min-height:49px;gap:5px;padding:7px 12px}
+ .peekRound span{font-size:16px}.peekRound small{font-size:13px}
+ .dailyLine,.roundTotals>div{font-size:13px}
+ .roundTotals{padding:9px 0}.roundTotals b{font-size:22px}
+ .roundTotals>div{gap:5px}.roundTotals .coin{width:17px;height:17px}
+}
+@media(max-width:365px){
+ .card.winCard{padding:14px 10px 6px;gap:8px}
+ .roundTotals>div,.dailyLine{font-size:12px}
+ .roundTotals b{font-size:20px}
+ .dailyLine span{padding-left:2%}
+ .winLinks{gap:6px}
+}

@@ -1,0 +1,124 @@
+/* 图鉴、成长页和放大图复用同一弹窗。关闭后由浏览器恢复页面滚动。 */
+html:has(dialog[open] > :is(.dex,.dexProfile,.lineage,.inspect)){overflow:hidden;overscroll-behavior-y:none}
+dialog[open]:has(> :is(.dex,.dexProfile,.lineage,.inspect)){overflow-y:auto;overscroll-behavior-y:contain}
+dialog[open]:has(> :is(.dex,.dexProfile,.lineage,.inspect))::backdrop{touch-action:none}
+.family,.stages,.familyTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.family{margin:0 0 15px}.family button,.familyTabs button,.form{background:linear-gradient(#24465f,#132e47);border:1px solid #548090;border-radius:15px;padding:10px 3px}
+.family small,.family b{font-size:13px;display:block;margin-top:6px}.family b,.evoStats button{color:#96f4de}
+.family img{display:block;margin:auto auto 5px;width:90%;aspect-ratio:1;object-fit:contain}
+dialog:has(.lineage){width:min(885px,95vw);max-height:94svh}
+.familyTabs{margin:13px 0}.familyTabs button{color:#c9e5ee}
+.familyTabs [aria-pressed=true]{color:#0c3243;background:#9eead8}
+.evoStats,.skillHeading{display:flex;align-items:center;gap:8px}
+.evoStats{justify-content:space-between;font-size:15px;margin-bottom:12px}
+.b0{--glint:#71f3da}.b1{--glint:#ffb356}.b2{--glint:#bbbeff}
+.badge{background:#10253d;border:1px solid var(--glint);border-radius:50%;width:34px;height:34px;flex:none;padding:5px;stroke:var(--glint);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.form{overflow:hidden;padding:0;background:#112b43;display:flex;flex-direction:column}
+.activeForm{border-color:var(--glint);box-shadow:0 0 10px #6bffe826}
+.formArt{background:radial-gradient(ellipse,color-mix(in srgb,var(--glint) 29%,#193451),#0b203a);width:100%;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.formArt img{display:block;width:100%;height:clamp(130px,24vh,218px);object-fit:contain;filter:drop-shadow(0 5px 6px #07162b91)}
+.formArt span{font-weight:bold;font-size:15px;color:var(--glint)}
+.formInfo{padding:13px;display:flex;flex:1;flex-direction:column;gap:7px}
+.abilityText{line-height:1.55;font-size:15px;color:#e2eef8}
+.formInfo small{margin-top:auto;font-size:13px;line-height:1.5}
+.activeForm small{color:var(--glint)}
+.lineage .go{max-width:320px;margin:12px auto 0;font-size:20px}.lineage .go:disabled{opacity:.64}
+.lineage p{margin:12px 0 0}.inspect{display:block;max-height:48svh;object-fit:contain;margin:12px auto}
+@media(max-width:670px){
+.form{display:grid;grid-template-columns:36% 64%;align-items:stretch}
+.stages{grid-template-columns:1fr;gap:8px}.formArt{padding:6px;justify-content:center}.formArt img{width:100%;height:95px}
+.formInfo{padding:9px;gap:5px}.formArt span,.abilityText{font-size:14px}.formInfo small{font-size:12px}
+.skillHeading{font-size:16px}.badge{width:27px;height:27px;padding:4px}
+.familyTabs button{font-size:15px;padding:8px 0}.evoStats{font-size:13px;gap:2px}.lineage .go{font-size:17px;letter-spacing:1px}.lineage .go:before,.lineage .go:after{margin:0 4px}.family small{font-size:11px}.family button{font-size:15px}
+}
+dialog:has(>.dex){width:min(562px,96vw);padding:20px 22px 16px}
+.dexViews{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#051c31;border-radius:15px;gap:4px;margin:12px 0}
+.dexViews button,.dexPick,.photoTools button{min-height:42px;font-size:16px;font-weight:700;border-radius:11px;color:#cce2f5}
+.dexViews [aria-pressed=true]{background:linear-gradient(115deg,#bdfaed,#6adccc);color:#0c3442}
+.dexGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dexCard,.dexAdd{border:1px solid #4d7188;border-radius:17px;background:radial-gradient(ellipse at 50% 30%,#24506d,#112d45 68%);padding:6px}
+.dexCard.picked{border-color:#ffe098;background:radial-gradient(ellipse at 50% 25%,#425866,#15344d 71%);box-shadow:inset 0 0 0 1px #ffcf7280}
+.dexInfo{width:100%;display:grid;justify-items:center;gap:4px;padding:1px 0 8px}
+.dexInfo .face{height:clamp(62px,13svh,112px);width:100%;object-fit:contain;filter:drop-shadow(0 4px 5px #05192f85)}
+.dexInfo .face.windMouse,.dexStats .face.windMouse{border:none;background:transparent;box-shadow:none;border-radius:15px}
+.dexInfo b,.dexAdd b{color:#fff0c8;font-size:17px}
+.dexInfo small,.dexAdd small{font-size:14px;color:#c1dbe9}
+.dexInfo small span{color:#98f4e6;margin-left:5px}
+.dexInfo:hover b{color:#94fff1}
+.dexPick{width:100%;background:#235167;border:1px solid #67c4ca80;color:#bcfff5}
+.dexPick:enabled:hover{background:#316881}
+.dexPick:disabled{opacity:1;background:#ffe09a;color:#472d09;border-color:transparent}
+.dexAdd{display:grid;place-content:center;justify-items:center;gap:6px;background:#0d253c;border-style:dashed}
+.dexAdd span{font-size:29px;border:1px solid #70bcbe;color:#99e6da;line-height:44px;width:46px;height:46px;border-radius:50%}
+.dexTip,.dexAction #feedback,.dex #feedback{text-align:center;color:#bfdeee;font-size:14px;margin:12px 0 0}
+.dexAction #feedback:empty,.dex #feedback:empty{display:none}
+.photoTools,.dexStats{display:flex;align-items:center;gap:10px}
+.photoTools{justify-content:center}
+.photoTools button{font-size:14px;padding:4px 8px}
+.dexStats{margin:9px 0}
+.dexStats .face{width:38%;height:96px;object-fit:contain}
+.dexStats>*:last-child{display:grid;gap:4px;color:#dcf2ff}
+.dexStats b{color:#97f0dd}.dexStats small{font-size:14px}
+.dexProfile .sdGroups{display:none}
+.dexProfile details{margin:0}
+.dexProfile summary{cursor:pointer}
+.dexProfile details p{font-size:14px;color:#d6eaf6;margin:7px 0 0}
+.dex :focus-visible,.dexProfile :focus-visible{outline:2px solid #ffdd88;outline-offset:1px}
+@media(max-width:470px),(max-height:650px){
+ dialog:has(>.dex){padding:14px 12px}
+ .dexGrid{gap:6px}.dexCard,.dexAdd{padding:4px;border-radius:13px}
+ .dexViews{margin:8px 0;padding:3px}
+ .dexInfo b,.dexAdd b,.dexViews button{font-size:15px}
+ .dexInfo small,.dexAdd small{font-size:12px}
+ .dexInfo small span{margin-left:1px}
+ .dexPick{font-size:14px;min-height:40px;padding:3px}
+ .dexTip{font-size:13px;margin-top:9px}
+ .dexInfo .face{height:clamp(48px,11svh,88px)}
+}
+@media(max-height:550px){
+ dialog:has(>.dex){padding:10px 9px}
+ .dexInfo{gap:1px;padding-bottom:4px}
+ .dexInfo .face{height:48px}
+ .dexPick,.dexViews button{min-height:36px}
+ .dexViews{margin:5px 0}.dexTip{margin-top:6px}
+}
+
+/* Keep navigation and deployment outside the independently scrolling skill panel. */
+dialog[open]:has(>.dexProfile){
+ --edge:22px;display:flex;flex-direction:column;overflow:hidden;
+ max-height:92svh;padding:0;width:min(464px,95vw)
+}
+dialog:has(>.dexProfile)>.row{
+ flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+ gap:4px;padding:14px var(--edge) 10px;border-bottom:1px solid #9ec5e02b
+}
+dialog:has(>.dexProfile) h2{font-size:25px;letter-spacing:1px;text-align:center}
+dialog:has(>.dexProfile) .close{justify-self:end}
+.dexReturn{justify-self:start;color:#acebe7;font-size:16px;font-weight:700;padding:6px 9px 6px 0;min-height:44px}
+.dexReturn:hover{color:#ffe195}
+.dexProfile{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 var(--edge) 12px;scrollbar-width:thin;scrollbar-color:#477b92 transparent}
+.dexProfile .dexStats{gap:16px;margin:12px 0}
+.dexProfile progress{appearance:none;width:100%;height:7px;border:none;border-radius:6px;background:#071b2d;overflow:hidden}
+.dexProfile progress::-webkit-progress-bar{background:#071b2d}
+.dexProfile progress::-webkit-progress-value{background:linear-gradient(90deg,#45d7c6,#b2ffe3);border-radius:6px}
+.dexProfile progress::-moz-progress-bar{background:#8bf7d7}
+.dexProfile summary{min-height:24px;line-height:24px}
+.dexAction{flex:none;padding:12px var(--edge) 17px;border-top:1px solid #99c5e03d;background:linear-gradient(#0c273f66,#06192e60);text-align:center}
+.dexAction small,.dexAction #feedback{display:block;margin:0 0 8px;font-size:14px;color:#ffe4a4}
+.dexAction #feedback:empty{display:none}
+.dexAction .go{margin:0;min-height:52px;font:800 19px/1.3 system-ui,sans-serif;padding:10px 4px;letter-spacing:0;border-radius:15px}
+.dexAction .go:before,.dexAction .go:after{margin:0 9px;font-size:16px}
+.dexAction .go:disabled{opacity:1;color:#a4f5dc;background:#123d46;box-shadow:none;border:1px solid #67ccbb88;text-shadow:none}
+.dexAction .go:disabled:before,.dexAction .go:disabled:after{display:none}
+@media(max-width:420px),(max-height:650px){
+ dialog[open]:has(>.dexProfile){--edge:14px;max-height:94svh}
+ dialog:has(>.dexProfile)>.row{padding-block:8px}
+ dialog:has(>.dexProfile) h2{font-size:21px}
+ .dexProfile .dexStats{gap:12px;margin:8px 0}
+ .dexStats .face{height:78px}
+ .dexStats>*:last-child{font-size:15px}
+ .dexStats small{font-size:13px}
+ .dexAction{padding-block:9px 13px}
+ .dexAction .go{font-size:17px;min-height:48px}
+ .dexAction .go:before,.dexAction .go:after{margin:0 4px}
+}

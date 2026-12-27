@@ -1,0 +1,37 @@
+.lifeLine{display:flex;align-items:center;gap:7px;color:#ffe9e0;background:linear-gradient(115deg,#592738,#271e36);border-radius:12px;font-size:14px;padding:6px 10px;margin:6px auto;border:1px solid #e988895c;white-space:nowrap}
+.lifeLine>span:first-child{color:#ffb4b9;font-weight:700}.lifeLine b{font-variant-numeric:tabular-nums}
+.lifeBar{display:flex;flex:1;gap:3px;height:11px;transform:skewX(-9deg)}.lifeBar i{flex:1;border-radius:3px;background:#122139}.lifeBar .live{background:linear-gradient(#ffa39c,#ff486e);box-shadow:0 0 6px #fa386780}
+.loss{color:#ffdda1;font-weight:700;font-size:13px}.loss:empty{display:none}.damaged{animation:loseHeart .35s ease-out}
+@keyframes loseHeart{30%{box-shadow:0 0 14px #f33;transform:translateX(4px)}70%{transform:translateX(-3px)}}
+.warning{font-size:14px;line-height:1.5;color:#ffdd98;padding:4px 2px;text-align:center}
+.warning.move2{color:#9ceaff}.warning.move3{color:#ffb4ab}.warning b{font-weight:800}
+.tile.fogged,.fruit.fogged i:nth-child(2){background:radial-gradient(ellipse at 30% 18%,#aadaff,#4776ab 41%,#263a68);color:#fff;border-color:#bdeaff;text-shadow:0 2px 3px #123a66;box-shadow:0 3px #234365,inset 0 0 0 2px #aed7f6}
+.fogged:after{content:'☁';position:absolute;bottom:-4%;left:5%;font-size:25px;color:#ddf6ff;text-shadow:7px -7px #b6dbff88;pointer-events:none}
+.fruit{position:relative}.fruit.fogged:after{bottom:32%}
+.tile.unsealed,.fruit.unsealed i:nth-child(2){outline:3px solid #91ffe5;outline-offset:-3px;filter:brightness(1.14)}
+.tile.mined,.fruit.mined i:nth-child(2){background:linear-gradient(#ffc58f,#ff716e);box-shadow:inset 0 0 0 3px #ff493f,0 4px #8b2329;color:#45152a;border-color:#ffe7b6}
+.mined:after,.exploded:after{content:'💣';display:grid;place-items:center;position:absolute;top:-2px;right:-3px;font-size:clamp(16px,3.6vh,25px);line-height:1.1;pointer-events:none;filter:drop-shadow(0 0 3px #ffbc7c)}
+.fruit.mined:after{top:4%;font-size:32px;background:#58233b;border-radius:50%;padding:6px}
+.exploded:after{content:'💥';top:0;right:0;width:100%;height:100%;font-size:48px;animation:blastMine .42s both;z-index:5}
+.exploded.wrong{opacity:1}
+@keyframes blastMine{0%{transform:scale(.3)}50%{transform:scale(1.3)}100%{transform:scale(.92);opacity:.6}}
+.tile.whirled,.fruit.whirled{animation:swirlIn .65s ease-in-out}
+@keyframes swirlIn{0%,15%{pointer-events:none;transform:translate(var(--flyX),var(--flyY))}55%{filter:brightness(1.3)}95%{pointer-events:none}100%{transform:none}}
+@media(max-width:420px){.warning{font-size:12px}.lifeLine{font-size:13px;padding:5px 8px}.mined:after{font-size:17px}.link:has(.battle) .formula{font-size:25px;margin:3px auto}.quiz:has(.battle) .energy{margin:5px auto}.quiz:has(.battle) .tip{font-size:13px}.quiz:has(.battle) .fruit i{height:clamp(55px,8svh,84px)}}
+@media(min-width:781px) and (max-height:850px){.quiz:has(.battle) .fruit i{height:8vh}.quiz:has(.battle) .math{font-size:38px;margin:5px auto}}
+@media(prefers-reduced-motion:reduce){.exploded:after{animation:none}}
+
+
+.tile.mined:after{font-size:clamp(13px,3.8vw,18px);top:-5px;right:-2px}
+.quiz.link .lifeLine{position:sticky;top:0;z-index:6}
+@media(prefers-reduced-motion:reduce){.whirled,.damaged{animation:none!important}}
+.frenzyMeter{font-size:14px;text-align:center;color:#ffcf9a;padding:5px;border:1px solid #b4544a88;border-radius:9px;background:linear-gradient(100deg,#622f45,#31223c)}
+.iceCell:after{content:'❄';color:#e6fbff}
+.tripUnlock{display:grid;gap:5px;font-size:14px;background:radial-gradient(ellipse at top,#793849,#231c41);border-radius:14px;padding:10px;border:1px solid #ffbc7280;color:#ffe7c8}
+.tripUnlock strong{font-size:18px;color:#ffe492}
+.tripUnlock>div{display:flex;justify-content:space-evenly}
+.tripUnlock>div>span{display:grid;justify-items:center;gap:3px}
+.winCard .tripUnlock img{width:54px;height:48px;object-fit:contain}
+.tripUnlock small{font-size:13px}
+@media(prefers-reduced-motion:no-preference){.tripUnlock img{animation:wakeGuardian .68s ease-out}}
+@keyframes wakeGuardian{0%{opacity:.25;filter:brightness(3);transform:scale(.7)}70%{transform:scale(1.1)}100%{transform:none}}

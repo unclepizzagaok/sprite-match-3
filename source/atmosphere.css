@@ -1,0 +1,6 @@
+#atmosphere{display:none;position:fixed;inset:0;overflow:hidden;z-index:-2;pointer-events:none;contain:strict;filter:hue-rotate(var(--cast,0deg))}
+@media(prefers-reduced-motion:no-preference){
+ body:has(.lobby) #atmosphere{display:block}
+ body:has(.lobby):has(#atmosphere):after{display:none}
+ body:has(dialog[open],#moreMenu:not([hidden])) #atmosphere{--air-state:paused!important}
+}

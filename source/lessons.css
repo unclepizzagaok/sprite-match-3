@@ -1,0 +1,14 @@
+.lessonStart{width:100%;display:flex;gap:12px;align-items:center;text-align:left;margin:9px 0;padding:11px;background:#1b405a;color:#ffe49e;border:1px solid #49849a;border-radius:14px}
+.lessonStart b{font-size:25px;width:36px;text-align:center}.lessonStart span{flex:1}.lessonStart small{display:block;font-size:13px;margin-top:3px;color:#c6e5ea}
+.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.samples button,.repeat{background:#20485f;border:1px solid #5786a4;color:#fff0c2;border-radius:12px;font-size:14px;padding:7px}
+.samples b{display:block;font:700 21px sans-serif;color:#97f4de}
+.languagePrompt{padding:9px 0;color:#bbe7fc;font-size:15px}
+.languagePrompt strong{font:700 38px sans-serif;color:#fff2ca;display:inline-block;vertical-align:middle;margin:7px 10px 2px 0}
+.languagePrompt .repeat{color:#132f43;background:#92ebd6;font-weight:bold;min-height:41px}
+.words .fruit i:nth-child(2){font:700 clamp(15px,4.6vw,25px) sans-serif;letter-spacing:0}
+.words.phonics .fruit i:nth-child(2){font-size:29px}
+.wordShield .choice{font:700 clamp(15px,4vw,23px) sans-serif}
+.words .fruit i{height:clamp(45px,8.5vh,79px)}
+@media(max-width:370px){.languagePrompt strong{font-size:29px}.languagePrompt .repeat{font-size:12px}.words .board{gap:4px;padding:6px}.words .fruit i:nth-child(2){border-width:2px}}
+.languagePrompt strong.learned{color:#99f4d7;font-size:24px}.languagePrompt .repeat[hidden]{display:none}
