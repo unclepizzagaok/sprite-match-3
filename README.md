@@ -37,6 +37,8 @@
 
 ## 网页发布
 
-在项目根目录执行 `python3 source/build.py`，将生成的 `index.html` 放入空的 `public/` 目录。托管时只发布该目录。Netlify 读取根目录的 `netlify.toml` 后可自动构建并发布。上传的网页内嵌了脚本和素材，任何能访问页面的人都可以下载。禁止搜索引擎收录的提示不能代替访问控制。
+两个版本共享源码。离线版仍用 `python3 source/build.py`，原始素材全部内嵌到根目录 `index.html`，不需要 Node.js。
+
+网页版使用 Node.js 22、Python 3 和 npm。在干净的工作副本中执行 `npm ci`、`npm run build`，再用 `python3 -m http.server 8080 --directory public` 本地预览。网页版以网站根路径提供资源，不能直接双击打开。Netlify 读取 `netlify.toml`，跟随 main 分支构建，只发布 `public/`。入口每次重新验证，脚本、WebP、SVG 和音频使用内容哈希文件名，可长期缓存。任何能访问网页的人都能下载运行资源。
 
 玩家、照片、学习进度和家长设置保存在当前浏览器的本地存储中。本地文件与 HTTPS 域名的存档互不迁移。请保持站点域名稳定，不要将测试或预览地址作为长期存档入口。

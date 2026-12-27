@@ -1,0 +1,11 @@
+{
+  "name": "sprite-match-3",
+  "private": true,
+  "scripts": {
+    "build": "python3 source/build.py --web",
+    "offline": "python3 source/build.py"
+  },
+  "dependencies": {
+    "sharp": "0.34.5"
+  }
+}

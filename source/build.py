@@ -1,9 +1,10 @@
 from pathlib import Path
 from base64 import b64encode
-import json
+import json, sys
+web = "--web" in sys.argv
 out=Path(__file__).resolve().parent.parent
 s=(out/'source/template.html').read_text()
-speech={p.stem:b64encode(p.read_bytes()).decode() for p in sorted((out/'assets/lessons').glob('*.mp3'))}
+speech={p.stem:(f'@sound-{p.stem}@' if web else b64encode(p.read_bytes()).decode()) for p in sorted((out/'assets/lessons').glob('*.mp3'))}
 assert len(speech)==30
 lessons='\n'.join((out/'source'/f).read_text() for f in ['english.js','pinyin.js','lessons.js'])
 assert '// @languages' in s and '/* @languages */' in s
@@ -32,6 +33,10 @@ for number,name in extensions.items():
  assert number>=7 and name.isidentifier()
  modules.append((out/'source'/(name+'.js')).read_text()+f'\nroster[{number}]={name};')
 s=s.replace('// @extensions','\n'.join(modules))
+if web:
+ import subprocess
+ subprocess.run(['node','source/build-web.cjs'],input=s.encode(),cwd=out,check=True)
+ sys.exit(0)
 # Keep a single embedded copy of each illustration and reuse a short URL in the DOM.
 s=s.replace('<script>',"""<script>
 function sprite(encoded){
