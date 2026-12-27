@@ -1,0 +1,19 @@
+README.md
+  s_105fe9b45b785a::t_2b51bc1192ebb3 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "f52cf403385cabdb4999ac1b46b47edf1b4864ce",
+  "prompts": {},
+  "sessions": {
+    "s_105fe9b45b785a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b7c7-6808-7f50-90c4-403c02610557",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "gaok <gaok@trip.com>"
+    }
+  }
+}
